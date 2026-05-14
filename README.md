@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/platform-Windows-blue?style=flat-square" alt="Windows"/>
   <img src="https://img.shields.io/badge/engine-Electron-purple?style=flat-square" alt="Electron"/>
   <img src="https://img.shields.io/badge/LLM-llama.cpp-green?style=flat-square" alt="llama.cpp"/>
-  <img src="https://img.shields.io/badge/license-MIT-orange?style=flat-square" alt="MIT"/>
+  <img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-red?style=flat-square" alt="CC BY-NC 4.0"/>
 </p>
 
 ---
@@ -225,7 +225,11 @@ Contributions welcome! Areas where help is appreciated:
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+This project is licensed under **CC BY-NC 4.0** (Creative Commons Attribution-NonCommercial 4.0 International).
+
+You are free to use, modify, and share this software for **non-commercial purposes only**. Commercial use is strictly prohibited without prior written permission from the author.
+
+See [LICENSE](LICENSE) for full terms.
 
 ---
 
