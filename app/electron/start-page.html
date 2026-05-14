@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MATRIXON Agentic Browser</title>
+    <style>
+      :root {
+        --bg0: #050508;
+        --bg1: #0b0c10;
+        --card: rgba(18, 19, 26, 0.72);
+        --line: rgba(255, 255, 255, 0.09);
+        --muted: #8b92a1;
+        --text: #f1f3f7;
+        --pill-off: rgba(255, 255, 255, 0.06);
+        --pill-on: rgba(255, 255, 255, 0.14);
+        --accent: #c8d0e0;
+        --glow: rgba(130, 150, 200, 0.22);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(ellipse 100% 70% at 50% -15%, var(--glow), transparent 55%),
+          linear-gradient(185deg, var(--bg1) 0%, var(--bg0) 50%, #020203 100%);
+      }
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.25rem 3.5rem;
+      }
+      .brand-block {
+        text-align: center;
+        margin-bottom: 1.75rem;
+      }
+      .eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 0.5rem;
+      }
+      .wordmark {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        font-weight: 650;
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+      .tagline {
+        margin: 0.65rem auto 0;
+        max-width: 26rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .shell {
+        width: 100%;
+        max-width: 38rem;
+      }
+      .card {
+        border-radius: 1.35rem;
+        border: 1px solid var(--line);
+        background: var(--card);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+          0 24px 80px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(16px);
+        overflow: hidden;
+      }
+      .field-wrap {
+        padding: 1rem 1.1rem 0.35rem;
+      }
+      #q {
+        display: block;
+        width: 100%;
+        min-height: 5.5rem;
+        border: 0;
+        border-radius: 0.85rem;
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+        line-height: 1.45;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+        outline: none;
+        resize: none;
+        font-family: inherit;
+      }
+      #q::placeholder {
+        color: rgba(139, 146, 161, 0.85);
+      }
+      .card-foot {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.55rem 0.75rem 0.65rem;
+        border-top: 1px solid var(--line);
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .modes {
+        display: flex;
+        gap: 0.35rem;
+      }
+      .mode {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.38rem 0.85rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: var(--muted);
+        background: var(--pill-off);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .mode.on {
+        color: var(--text);
+        background: var(--pill-on);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+      .mode:not(.on):hover {
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.09);
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .submit {
+        border: 0;
+        width: 2.65rem;
+        height: 2.65rem;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        color: #0a0a0e;
+        background: linear-gradient(165deg, #f8fafc, #d4dbe8);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.55) inset,
+          0 8px 24px rgba(0, 0, 0, 0.35);
+        transition: filter 0.15s;
+      }
+      .submit:hover {
+        filter: brightness(1.06);
+      }
+      .submit:active {
+        filter: brightness(0.96);
+      }
+      .submit svg {
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+      .chips {
+        margin-top: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+      }
+      .chip {
+        max-width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.45rem 0.95rem;
+        font-size: 0.78rem;
+        line-height: 1.35;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+        text-align: left;
+        transition:
+          border-color 0.15s,
+          color 0.15s,
+          background 0.15s;
+      }
+      .chip:hover {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .foot-hint {
+        margin: 1.35rem auto 0;
+        font-size: 0.7rem;
+        line-height: 1.55;
+        color: rgba(139, 146, 161, 0.72);
+        text-align: center;
+        max-width: 28rem;
+      }
+      .submit.loading {
+        pointer-events: none;
+        opacity: 0.7;
+      }
+      .submit.loading svg { display: none; }
+      .spinner {
+        display: none;
+        width: 1.1rem;
+        height: 1.1rem;
+        border: 2px solid rgba(10, 10, 14, 0.2);
+        border-top-color: #0a0a0e;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+      }
+      .submit.loading .spinner { display: block; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand-block">
+        <p class="eyebrow" id="eyebrow">MATRIXON Agentic Browser</p>
+        <h1 class="wordmark" id="wordmark">MATRIXON</h1>
+        <p class="tagline" id="tagline">
+          Локальная модель в боковой панели AgentPanel. Здесь — быстрый веб-поиск или вопрос в ИИ без лишних вкладок.
+        </p>
+      </div>
+
+      <div class="shell">
+        <form id="f" class="card" autocomplete="off">
+          <div class="field-wrap">
+            <textarea id="q" rows="3" autofocus spellcheck="true"></textarea>
+          </div>
+          <div class="card-foot">
+            <div class="modes" role="tablist" aria-label="mode">
+              <button type="button" class="mode" id="mWeb" data-mode="web" aria-selected="false"></button>
+              <button type="button" class="mode on" id="mAi" data-mode="ai" aria-selected="true"></button>
+            </div>
+            <div class="grow" aria-hidden="true"></div>
+            <button type="submit" class="submit" id="goBtn" title="" aria-label="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h12M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="spinner"></div>
+            </button>
+          </div>
+        </form>
+
+        <div class="chips" id="chips"></div>
+        <p class="foot-hint" id="hint"></p>
+      </div>
+    </main>
+    <script>
+      ;(function () {
+        var params = new URLSearchParams(window.location.search || '')
+        var engine = params.get('engine') === 'google' ? 'google' : 'duckduckgo'
+        var ru = /^ru\b/i.test(navigator.language || '')
+        var mode = 'ai'
+
+        var copy = ru
+          ? {
+              tagline:
+                'Локальная модель — в боковой панели AgentPanel. Здесь выберите: веб-поиск или вопрос к ИИ на устройстве.',
+              phWeb: 'Поиск в интернете…',
+              phAi: 'Спросите локальную модель — откроется AgentPanel с этим текстом…',
+              web: 'Веб',
+              ai: 'ИИ-поиск',
+              goTitle: 'Продолжить',
+              chips: [
+                'Что делать при ушибе запястья?',
+                'Кратко объясни, как работает RAG',
+                'Подбери идеи для ужина на 30 минут',
+              ],
+              hint:
+                'Режим «Веб» открывает Google или DuckDuckGo из настроек. «ИИ-поиск» ищет в интернете и отвечает через локальную модель.',
+            }
+          : {
+              tagline:
+                'Your local model lives in the AgentPanel sidebar. Here: web search, or ask on-device AI without extra clutter.',
+              phWeb: 'Search the web…',
+              phAi: 'Ask your local model — opens AgentPanel with this text…',
+              web: 'Web',
+              ai: 'AI Search',
+              goTitle: 'Continue',
+              chips: [
+                'What helps a mild wrist sprain at home?',
+                'Explain RAG in simple terms',
+                'Quick dinner ideas under 30 minutes',
+              ],
+              hint:
+                'Web opens your configured search engine. AI Search finds results online and answers via your local model.',
+            }
+
+        document.getElementById('tagline').textContent = copy.tagline
+        document.getElementById('mWeb').textContent = copy.web
+        document.getElementById('mAi').textContent = copy.ai
+        document.getElementById('hint').textContent = copy.hint
+        var goBtn = document.getElementById('goBtn')
+        goBtn.setAttribute('title', copy.goTitle)
+        goBtn.setAttribute('aria-label', copy.goTitle)
+
+        var q = document.getElementById('q')
+        function syncPlaceholder() {
+          q.placeholder = mode === 'web' ? copy.phWeb : copy.phAi
+        }
+        syncPlaceholder()
+
+        var chipRoot = document.getElementById('chips')
+        copy.chips.forEach(function (label) {
+          var b = document.createElement('button')
+          b.type = 'button'
+          b.className = 'chip'
+          b.textContent = label
+          b.addEventListener('click', function () {
+            q.value = label
+            q.focus()
+          })
+          chipRoot.appendChild(b)
+        })
+
+        function setMode(next) {
+          mode = next === 'ai' ? 'ai' : 'web'
+          var w = document.getElementById('mWeb')
+          var a = document.getElementById('mAi')
+          w.classList.toggle('on', mode === 'web')
+          a.classList.toggle('on', mode === 'ai')
+          w.setAttribute('aria-selected', mode === 'web' ? 'true' : 'false')
+          a.setAttribute('aria-selected', mode === 'ai' ? 'true' : 'false')
+          syncPlaceholder()
+        }
+
+        document.getElementById('mWeb').addEventListener('click', function () {
+          setMode('web')
+        })
+        document.getElementById('mAi').addEventListener('click', function () {
+          setMode('ai')
+        })
+
+        function goWeb() {
+          var raw = (q.value || '').trim()
+          if (!raw) return
+          var enc = encodeURIComponent(raw)
+          if (engine === 'google') window.location.href = 'https://www.google.com/search?q=' + enc
+          else window.location.href = 'https://duckduckgo.com/?q=' + enc
+        }
+
+        var searching = false
+        function goAi() {
+          var raw = (q.value || '').trim()
+          if (!raw || searching) return
+          var bridge = window.matrixonHome
+          if (!bridge || typeof bridge.aiSearch !== 'function') {
+            goWeb()
+            return
+          }
+          searching = true
+          goBtn.classList.add('loading')
+          q.disabled = true
+          void bridge.aiSearch(raw).then(function (res) {
+            searching = false
+            goBtn.classList.remove('loading')
+            q.disabled = false
+            if (res && res.ok) return
+            goWeb()
+          }).catch(function () {
+            searching = false
+            goBtn.classList.remove('loading')
+            q.disabled = false
+            goWeb()
+          })
+        }
+
+        document.getElementById('f').addEventListener('submit', function (e) {
+          e.preventDefault()
+          if (mode === 'web') goWeb()
+          else goAi()
+        })
+
+        q.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault()
+            if (mode === 'web') goWeb()
+            else goAi()
+          }
+        })
+
+      })()
+    </script>
+  </body>
+</html>

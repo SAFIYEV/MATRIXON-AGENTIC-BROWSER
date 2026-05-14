@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-tertiary": "#ffffff",
+                  "inverse-on-surface": "#eff1f3",
+                  "surface-tint": "#4c6172",
+                  "on-secondary-fixed-variant": "#3d484f",
+                  "secondary-fixed": "#d8e4ec",
+                  "on-primary-fixed-variant": "#35495a",
+                  "tertiary-fixed-dim": "#c1c7cf",
+                  "on-surface": "#191c1e",
+                  "on-tertiary-fixed-variant": "#41474e",
+                  "error": "#ba1a1a",
+                  "surface-dim": "#d8dadc",
+                  "on-primary-container": "#fcfcff",
+                  "primary-fixed-dim": "#b4c9dd",
+                  "primary-fixed": "#cfe5fa",
+                  "secondary-fixed-dim": "#bcc8d0",
+                  "inverse-surface": "#2d3133",
+                  "on-tertiary-container": "#fcfcff",
+                  "outline-variant": "#c3c7cc",
+                  "on-primary-fixed": "#061d2d",
+                  "outline": "#73777c",
+                  "on-tertiary-fixed": "#161c22",
+                  "secondary-container": "#d5e1ea",
+                  "primary-container": "#627789",
+                  "on-secondary": "#ffffff",
+                  "background": "#f7f9fb",
+                  "primary": "#4a5e70",
+                  "on-secondary-container": "#59646b",
+                  "on-error-container": "#93000a",
+                  "surface-container-lowest": "#ffffff",
+                  "surface-container-low": "#f2f4f6",
+                  "surface": "#f7f9fb",
+                  "on-primary": "#ffffff",
+                  "inverse-primary": "#b4c9dd",
+                  "surface-bright": "#f7f9fb",
+                  "surface-container-high": "#e6e8ea",
+                  "surface-container": "#eceef0",
+                  "on-surface-variant": "#43474c",
+                  "tertiary-container": "#6f757c",
+                  "surface-variant": "#e0e3e5",
+                  "secondary": "#546067",
+                  "on-error": "#ffffff",
+                  "surface-container-highest": "#e0e3e5",
+                  "on-secondary-fixed": "#121d23",
+                  "on-background": "#191c1e",
+                  "tertiary": "#565d63",
+                  "tertiary-fixed": "#dde3eb",
+                  "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "margin": "40px",
+                  "container-max": "1440px",
+                  "unit": "4px",
+                  "gutter": "24px",
+                  "surface-padding": "1.5rem"
+          },
+          "fontFamily": {
+                  "mono-code": ["Geist"],
+                  "display-lg": ["Hanken Grotesk"],
+                  "headline-md": ["Hanken Grotesk"],
+                  "body-base": ["Hanken Grotesk"],
+                  "label-sm": ["Geist"]
+          },
+          "fontSize": {
+                  "mono-code": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                  "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(60px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .liquid-hover:hover {
+      background: rgba(74, 94, 112, 0.05);
+      backdrop-filter: blur(80px);
+      transform: translateY(-2px);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-base min-h-screen overflow-x-hidden">
+<!-- Background Gradients -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[-10%] left-[-5%] w-[60%] h-[60%] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-secondary/5 blur-[120px]"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-30 px-10 py-3 flex justify-between items-center glass-surface border-b border-on-surface/5 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md text-on-surface">Lumina Browser</h1>
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-2 bg-white/30 backdrop-blur-xl border border-white/20 rounded-full focus:outline-none focus:ring-2 focus:ring-primary/20 text-body-base transition-all" placeholder="Search agents, tools, or memory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary/5 transition-all duration-300">
+<span class="material-symbols-outlined text-primary">star</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/5 transition-all duration-300">
+<span class="material-symbols-outlined text-primary">download</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/5 transition-all duration-300">
+<span class="material-symbols-outlined text-primary">more_vert</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="User Profile" data-alt="A professional and clean headshot of a person for a user profile avatar. The lighting is soft and high-key, creating a modern and serene aesthetic that fits perfectly into a light-mode glassmorphism interface. The background is a soft, out-of-focus studio setting with neutral tones of light grey and blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2JZb8ApZzVCtEfOlTN_mLx9Z0q8eJQFxURaiaoL9IqhKSLAHJ0tbl0At_1SYiAlBcDJiVRa6yfCiwQMN_QF8dKv1rMbPdtwLnr3967mOXYQ3SLPNBomTHwa2HGOtnwJIeeKcL5gyPJROW0RwNcgK-XuQBfImJrME4itA1kEsseCY7e3qec7Ejl9lQep0GCIufFgCOnPJ6YqsoMmE3KP9AJqqkyvGi10u983xgyWhF0ydttuH6CNBYP6-cSjAGO0oSszZokXOAU-Y"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-72 z-20 glass-surface border-r border-on-surface/5 flex flex-col gap-6 p-margin pt-24 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col gap-1 mb-4">
+<span class="font-headline-md text-headline-md text-on-surface">Lumina</span>
+<span class="text-on-surface-variant/70 text-label-sm uppercase tracking-widest">Intelligent Web</span>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-3 text-on-surface-variant hover:bg-primary/5 rounded-xl transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">search</span>
+<span class="font-body-base">Search</span>
+</a>
+<a class="flex items-center gap-4 p-3 bg-primary/10 text-primary rounded-xl font-medium transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-body-base">Agent Vault</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-on-surface-variant hover:bg-primary/5 rounded-xl transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">history</span>
+<span class="font-body-base">History</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-on-surface-variant hover:bg-primary/5 rounded-xl transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+<span class="font-body-base">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 glass-surface rounded-2xl border-white/20">
+<div class="text-label-sm font-medium mb-2 text-primary">AGENT STATUS</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-body-base text-on-surface">3 Active Workers</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-80 pt-28 pr-margin pb-margin z-10 relative">
+<!-- Featured Section -->
+<section class="mb-gutter">
+<div class="relative w-full h-[400px] rounded-[32px] overflow-hidden glass-surface shadow-[0_20px_40px_rgba(0,0,0,0.04)] group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" data-alt="Abstract liquid glass art with flowing iridescent shapes in shades of soft blue, silver, and translucent white. The composition is airy and minimalist, evoking a sense of calm intelligence and high technology. The lighting is ethereal and multidirectional, creating soft highlights and deep, translucent shadows that suggest depth and fluidity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4FXGfBzMArdIS-eDbsM2Gy3uIR89voOX2rI9NxbEMkhGuKaMq77wHTjh5jUroc5HLwOkTKeuRmLKGl1y9XEttXTYbQZjXvQew4TYdGFMPlminnnWxMAV42y8-JfZNqp2teWQ7oGi6yCLj_VIgHNbzKXbTgc8FxVMgtYLKnS_T4vrdLtK2v0HhcKaD5fR5quBjulvqq-bOHJsBKXn7bcylL8LESRkukODUdUKbvAdPOHQppHou1F5PIn5iU68gVfWNTCzWkWSksOE"/>
+<div class="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-transparent flex flex-col justify-center px-12 gap-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary text-label-sm font-bold rounded-full w-fit">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+            NEW FEATURE
+          </div>
+<h2 class="font-display-lg text-display-lg text-on-surface max-w-lg">Custom Agent Factory</h2>
+<p class="text-body-base text-on-surface-variant max-w-md">Design and deploy specialized web-agents tailored to your specific research workflows. Train them on your own datasets in a private, encrypted environment.</p>
+<div class="flex gap-4 mt-4">
+<button class="px-8 py-3 bg-primary text-on-primary rounded-full font-medium hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">Build Custom Agent</button>
+<button class="px-8 py-3 glass-surface border-primary/20 text-primary rounded-full font-medium hover:bg-primary/5 transition-all">Documentation</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Header for Grid -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Specialized Agents</h3>
+<p class="text-on-surface-variant">Ready-to-deploy autonomous assistants for common tasks.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+</div>
+</div>
+<!-- Agent Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-surface p-6 rounded-[24px] flex flex-col gap-6 liquid-hover transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[32px]">science</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low border border-on-surface/5 rounded-full text-label-sm text-on-surface-variant">Research</div>
+</div>
+<div>
+<h4 class="font-headline-md text-on-surface mb-2">Deep Scholar</h4>
+<p class="text-on-surface-variant text-body-base">Synthesizes academic papers and technical documentation across multiple sources with cross-referenced citations.</p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-on-surface/5 mt-auto">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary-fixed flex items-center justify-center text-[10px] font-bold">ML</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary-fixed flex items-center justify-center text-[10px] font-bold">AI</div>
+</div>
+<button class="flex items-center gap-2 px-6 py-2 bg-on-surface text-surface rounded-xl hover:bg-on-surface-variant transition-colors active:scale-95">
+            Deploy
+            <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-surface p-6 rounded-[24px] flex flex-col gap-6 liquid-hover transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[32px]">payments</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low border border-on-surface/5 rounded-full text-label-sm text-on-surface-variant">Finance</div>
+</div>
+<div>
+<h4 class="font-headline-md text-on-surface mb-2">Market Sentinel</h4>
+<p class="text-on-surface-variant text-body-base">Monitors global markets and sentiment analysis for specific assets. Provides real-time risk assessment reports.</p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-on-surface/5 mt-auto">
+<div class="flex items-center gap-2 text-label-sm text-primary">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+            High Accuracy
+          </div>
+<button class="flex items-center gap-2 px-6 py-2 bg-on-surface text-surface rounded-xl hover:bg-on-surface-variant transition-colors active:scale-95">
+            Deploy
+            <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-surface p-6 rounded-[24px] flex flex-col gap-6 liquid-hover transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[32px]">auto_stories</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low border border-on-surface/5 rounded-full text-label-sm text-on-surface-variant">Creative</div>
+</div>
+<div>
+<h4 class="font-headline-md text-on-surface mb-2">Narrative Weaver</h4>
+<p class="text-on-surface-variant text-body-base">Collaborative storytelling agent that maintains character consistency and world-building logic across long-form content.</p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-on-surface/5 mt-auto">
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+            v2.4 Available
+          </div>
+<button class="flex items-center gap-2 px-6 py-2 bg-on-surface text-surface rounded-xl hover:bg-on-surface-variant transition-colors active:scale-95">
+            Deploy
+            <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-surface p-6 rounded-[24px] flex flex-col gap-6 liquid-hover transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="w-14 h-14 rounded-2xl bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[32px]">bug_report</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low border border-on-surface/5 rounded-full text-label-sm text-on-surface-variant">DevOps</div>
+</div>
+<div>
+<h4 class="font-headline-md text-on-surface mb-2">Code Guardian</h4>
+<p class="text-on-surface-variant text-body-base">Automated security auditing and code quality review. Scans repositories for vulnerabilities and suggests refactors.</p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-on-surface/5 mt-auto">
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+            Secure Sandbox
+          </div>
+<button class="flex items-center gap-2 px-6 py-2 bg-on-surface text-surface rounded-xl hover:bg-on-surface-variant transition-colors active:scale-95">
+            Deploy
+            <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="glass-surface p-6 rounded-[24px] flex flex-col gap-6 liquid-hover transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]">language</span>
+</div>
+<div class="px-3 py-1 bg-surface-container-low border border-on-surface/5 rounded-full text-label-sm text-on-surface-variant">Social</div>
+</div>
+<div>
+<h4 class="font-headline-md text-on-surface mb-2">Content Oracle</h4>
+<p class="text-on-surface-variant text-body-base">Analyzes trending topics and predicts engagement across social platforms. Recommends optimal posting schedules.</p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-on-surface/5 mt-auto">
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant italic">
+            Trending Now
+          </div>
+<button class="flex items-center gap-2 px-6 py-2 bg-on-surface text-surface rounded-xl hover:bg-on-surface-variant transition-colors active:scale-95">
+            Deploy
+            <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Card 6 (Empty/Add New) -->
+<div class="border-2 border-dashed border-on-surface/10 p-6 rounded-[24px] flex flex-col items-center justify-center gap-4 hover:bg-primary/5 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant text-[40px]">add</span>
+</div>
+<div class="text-center">
+<h4 class="font-headline-md text-on-surface">Explore More</h4>
+<p class="text-on-surface-variant text-body-base">Browse the community agent marketplace</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Command Bar -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-40 w-full max-w-2xl">
+<div class="glass-surface bg-white/60 p-4 rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.08)] flex items-center gap-4">
+<button class="p-2 rounded-xl hover:bg-primary/5 text-primary">
+<span class="material-symbols-outlined">menu_open</span>
+</button>
+<div class="h-6 w-[1px] bg-on-surface/10"></div>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-body-base placeholder:text-on-surface-variant/50" placeholder="Command your agents..." type="text"/>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 px-3 py-1 bg-surface-container rounded-lg text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">keyboard_command_key</span>
+          K
+        </div>
+<button class="w-10 h-10 bg-primary text-on-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#43474c",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#565d63",
+                    "surface-container": "#eceef0",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary": "#546067",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#3d484f",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#061d2d",
+                    "on-tertiary-fixed": "#161c22",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c1c7cf",
+                    "on-surface": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-container": "#fcfcff",
+                    "on-primary-container": "#fcfcff",
+                    "primary-fixed-dim": "#b4c9dd",
+                    "tertiary-container": "#6f757c",
+                    "secondary-fixed": "#d8e4ec",
+                    "on-primary-fixed-variant": "#35495a",
+                    "tertiary-fixed": "#dde3eb",
+                    "background": "#f7f9fb",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#b4c9dd",
+                    "on-secondary-fixed": "#121d23",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "outline": "#73777c",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#41474e",
+                    "on-secondary-container": "#59646b",
+                    "surface-bright": "#f7f9fb",
+                    "outline-variant": "#c3c7cc",
+                    "primary-container": "#627789",
+                    "on-background": "#191c1e",
+                    "primary": "#4a5e70",
+                    "secondary-fixed-dim": "#bcc8d0",
+                    "surface-tint": "#4c6172",
+                    "primary-fixed": "#cfe5fa",
+                    "secondary-container": "#d5e1ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "surface-padding": "1.5rem",
+                    "margin": "40px"
+            },
+            "fontFamily": {
+                    "mono-code": ["Geist"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Geist"],
+                    "body-base": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "mono-code": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: linear-gradient(135deg, #f7f9fb 0%, #eceef0 100%);
+            min-height: 100vh;
+        }
+        .liquid-glass {
+            background: rgba(247, 249, 251, 0.4);
+            backdrop-filter: blur(60px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .liquid-glass-elevated {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(80px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-base">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-surface-padding h-16 bg-surface/40 backdrop-blur-[60px] border-b border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">Liquid Browser</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-primary font-bold transition-all duration-300 hover:bg-primary/5 px-3 py-1 rounded-lg" href="#">Explore</a>
+<a class="text-on-surface-variant transition-all duration-300 hover:bg-primary/5 px-3 py-1 rounded-lg" href="#">My Agents</a>
+<a class="text-on-surface-variant transition-all duration-300 hover:bg-primary/5 px-3 py-1 rounded-lg" href="#">Settings</a>
+</nav>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-primary/5 transition-all p-2 rounded-full cursor-pointer" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-24 pb-32 px-margin max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-12">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-4">Agent Vault</h1>
+<p class="text-on-surface-variant max-w-2xl text-body-base">
+                Discover specialized neural agents designed to augment your browsing experience. From deep technical research to seamless shopping, deploy the intelligence you need.
+            </p>
+<!-- Command Bar Search -->
+<div class="mt-8 max-w-3xl">
+<div class="liquid-glass-elevated rounded-full px-6 py-4 flex items-center gap-4 shadow-[0px_20px_40px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-base text-on-surface placeholder:text-on-surface-variant/50" placeholder="Search for agents, capabilities, or workflows..." type="text"/>
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm px-3 py-1 bg-primary/10 text-primary rounded-full">⌘ K</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Agents -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card: Research Assistant -->
+<div class="liquid-glass p-8 rounded-xl flex flex-col gap-6 hover:bg-white/50 transition-all duration-300 cursor-pointer group active:scale-95">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="menu_book">menu_book</span>
+</div>
+<span class="text-label-sm font-label-sm px-3 py-1 bg-primary/5 text-primary rounded-full">Thinking</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Research Assistant</h3>
+<p class="text-on-surface-variant text-body-base">Synthesizes complex web documents into structured executive summaries and citation-backed reports.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10 flex items-center gap-2 text-primary font-medium">
+<span>Deploy Agent</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Card: Shopping Pro -->
+<div class="liquid-glass p-8 rounded-xl flex flex-col gap-6 hover:bg-white/50 transition-all duration-300 cursor-pointer group active:scale-95">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<span class="text-label-sm font-label-sm px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full">New</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Shopping Pro</h3>
+<p class="text-on-surface-variant text-body-base">Finds the best deals across retailers, analyzes reviews for authenticity, and compares technical specs.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10 flex items-center gap-2 text-primary font-medium">
+<span>Deploy Agent</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Card: Code Reviewer (Wide/Featured) -->
+<div class="liquid-glass p-8 rounded-xl flex flex-col gap-6 hover:bg-white/50 transition-all duration-300 cursor-pointer group active:scale-95 lg:col-span-1">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Code Reviewer</h3>
+<p class="text-on-surface-variant text-body-base">Audits repository structures, identifies security vulnerabilities, and suggests refactoring for optimization.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10 flex items-center gap-2 text-primary font-medium">
+<span>Deploy Agent</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Card: Privacy Shield -->
+<div class="liquid-glass p-8 rounded-xl flex flex-col gap-6 hover:bg-white/50 transition-all duration-300 cursor-pointer group active:scale-95">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Privacy Shield</h3>
+<p class="text-on-surface-variant text-body-base">Detects and neutralizes intrusive trackers while auditing site-wide cookie permissions in real-time.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10 flex items-center gap-2 text-primary font-medium">
+<span>Deploy Agent</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Featured Image Card -->
+<div class="md:col-span-2 relative h-[320px] rounded-xl overflow-hidden shadow-2xl group cursor-pointer active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="A serene, high-tech visualization of digital neural networks glowing with soft blue and white light. The aesthetic is clean and minimalist, reflecting a light-mode liquid glass design system. Delicate geometric lines intersect in a zero-gravity void, representing intelligence and connectivity. The lighting is ethereal and soft, creating a calm, futuristic mood suitable for a professional research environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAB__N_qB9QYPeanlsgHnsqEuqoiu5q8g79tIK-s-eLc_1E69gAnKYbG5xF25ArFiolgylVyiuBKIi1J4zr_3K70NXH5h_gyXPu_vq_uLVIGFYJcSJgmM2mbLZrrcjp91IMRiVJzGwo4NmEBxLHa9WVa3uTGMhNmXMBn6fL5bq7KKln5MOVC5gy1DggbVqseEiIk4nlKkvIG8RwZKycwqhgCz5nBCBZ79U5MvzUX8-kB2j9n7nTAUygwTkSaRa6foHpx_CFK4t9kY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/90 to-transparent flex flex-col justify-end p-8">
+<div class="liquid-glass-elevated p-6 rounded-xl max-w-lg">
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-widest mb-2 block">Enterprise Highlight</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold mb-2">Custom Agent Factory</h2>
+<p class="text-on-surface-variant text-body-base">Can't find what you need? Use our natural language interface to describe and build your own specialized browser agent in seconds.</p>
+</div>
+</div>
+</div>
+<!-- Card: Data Analyst -->
+<div class="liquid-glass p-8 rounded-xl flex flex-col gap-6 hover:bg-white/50 transition-all duration-300 cursor-pointer group active:scale-95">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="bar_chart">bar_chart</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Data Analyst</h3>
+<p class="text-on-surface-variant text-body-base">Extracts tabular data from unstructured web pages and converts them into clean CSVs or interactive visualizations.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10 flex items-center gap-2 text-primary font-medium">
+<span>Deploy Agent</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Drawer (Right Side Interaction Hub) -->
+<aside class="hidden xl:flex fixed inset-y-0 right-0 z-[60] flex flex-col p-surface-padding w-80 bg-surface/60 backdrop-blur-[80px] border-l border-white/10 shadow-2xl">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 p-4 bg-primary/5 rounded-xl border border-primary/10">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a professional individual with a serene expression, reflecting a calm and intelligent persona. The lighting is soft and studio-quality, emphasizing a modern light-mode aesthetic. The background is a minimalist, desaturated grey-blue that complements the Liquid Glass UI style. The mood is trustworthy and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFZ_GGP3qJspVMwioXOiJQd3ZXfXXXf_R5IrpUiYf9c_jm2t2dlssOZyvB7icWRm9FvANxFrMvLL5E0qQtXsg-HzoekDXX6SGSZAIDVCjBBTlW_PZgQGcu2IQKDzJHrRfdQgQ4GVhELoKADtNHJnGTkcYTwUJMl7FUcTxfX9dCqoyf5Py6mXYunZSD5sn3jRAoYm2zY1GPTRAGYBBAnDbFfRNeDB5XyRyhkkygx4iOjpQ5r75rymn3aHI0_HFB-XYvXMLqlytWHMA"/>
+</div>
+<div>
+<p class="font-headline-md text-headline-md font-bold text-primary">Deep Researcher</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Pro Plan Active</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary bg-primary/5 font-bold transition-all">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-body-base">Search History</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary/5 hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-body-base">Agent Vault</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary/5 hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span class="text-body-base">Privacy Shields</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary/5 hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-body-base">System Settings</span>
+</div>
+</nav>
+<div class="mt-auto">
+<div class="p-6 liquid-glass rounded-xl text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2" data-icon="auto_awesome">auto_awesome</span>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Agent Usage</p>
+<div class="h-1 w-full bg-surface-container rounded-full overflow-hidden mb-2">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+<p class="text-body-base text-on-surface">1,240 / 2,000</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant opacity-60">Requests remaining</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 py-4 bg-surface/40 backdrop-blur-[60px] border-t border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.04)] rounded-t-xl">
+<div class="text-on-secondary-container opacity-70 p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="home_app_logo">home_app_logo</span>
+</div>
+<div class="bg-primary/10 text-primary rounded-full p-2 scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+</div>
+<div class="text-on-secondary-container opacity-70 p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="tab">tab</span>
+</div>
+<div class="text-on-secondary-container opacity-70 p-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+</nav>
+</body></html>

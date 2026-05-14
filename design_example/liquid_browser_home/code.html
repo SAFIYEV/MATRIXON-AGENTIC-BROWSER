@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Liquid Browser | Agentic Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#43474c",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#565d63",
+                        "surface-container": "#eceef0",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#546067",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#3d484f",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#061d2d",
+                        "on-tertiary-fixed": "#161c22",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#fcfcff",
+                        "on-primary-container": "#fcfcff",
+                        "primary-fixed-dim": "#b4c9dd",
+                        "tertiary-container": "#6f757c",
+                        "secondary-fixed": "#d8e4ec",
+                        "on-primary-fixed-variant": "#35495a",
+                        "tertiary-fixed": "#dde3eb",
+                        "background": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b4c9dd",
+                        "on-secondary-fixed": "#121d23",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "outline": "#73777c",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-secondary-container": "#59646b",
+                        "surface-bright": "#f7f9fb",
+                        "outline-variant": "#c3c7cc",
+                        "primary-container": "#627789",
+                        "on-background": "#191c1e",
+                        "primary": "#4a5e70",
+                        "secondary-fixed-dim": "#bcc8d0",
+                        "surface-tint": "#4c6172",
+                        "primary-fixed": "#cfe5fa",
+                        "secondary-container": "#d5e1ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "surface-padding": "1.5rem",
+                        "margin": "40px"
+                    },
+                    "fontFamily": {
+                        "mono-code": ["Geist"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "body-base": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "mono-code": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top right, #cfe5fa 0%, #f7f9fb 40%, #e6e8ea 100%);
+            min-height: 100vh;
+        }
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(60px);
+            -webkit-backdrop-filter: blur(60px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .liquid-glass-elevated {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(80px);
+            -webkit-backdrop-filter: blur(80px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-surface overflow-x-hidden selection:bg-primary/20">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-surface-padding h-16 bg-surface/40 backdrop-blur-[60px] border-b border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-primary/5 transition-all duration-300 active:scale-95 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Liquid Browser</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-primary/5 transition-all duration-300 active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 hover:bg-primary/5 transition-all duration-300 active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">bookmarks</span>
+</button>
+<button class="p-2 hover:bg-primary/5 transition-all duration-300 active:scale-95 text-primary">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-32 pb-24 px-6 md:px-margin max-w-container-max mx-auto flex flex-col items-center min-h-screen">
+<!-- Search Hero Section -->
+<div class="w-full max-w-3xl flex flex-col items-center mb-16">
+<div class="mb-8 text-center">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Good morning, Researcher</h2>
+<p class="text-on-surface-variant opacity-70">Your intelligence layer is ready to assist.</p>
+</div>
+<!-- Agentic Input -->
+<div class="w-full liquid-glass rounded-full px-6 py-4 flex items-center gap-4 shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:bg-white/50 transition-all duration-500 group">
+<span class="material-symbols-outlined text-primary/60 group-focus-within:text-primary">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-headline-md font-headline-md placeholder:text-on-surface-variant/40 text-on-surface" placeholder="Ask your agent anything..." type="text"/>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Active Agents Section -->
+<section class="w-full max-w-5xl">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<h3 class="font-headline-md text-headline-md text-primary">Active Agents</h3>
+</div>
+<button class="text-label-sm font-label-sm text-primary uppercase tracking-widest hover:underline">View All</button>
+</div>
+<!-- Bento Grid of Agents -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Research Agent -->
+<div class="liquid-glass p-6 rounded-xl flex flex-col gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">biotech</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-primary/5 text-label-sm font-label-sm text-primary border border-primary/10">
+                            Thinking
+                        </div>
+</div>
+<div>
+<h4 class="font-headline-md text-body-base font-bold text-on-surface">Deep Researcher</h4>
+<p class="text-label-sm text-on-surface-variant opacity-70">Analyzing quantum computing papers...</p>
+</div>
+</div>
+<!-- Shopping Agent -->
+<div class="liquid-glass p-6 rounded-xl flex flex-col gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">shopping_cart</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-surface-dim text-label-sm font-label-sm text-on-surface-variant border border-on-surface/5">
+                            Idle
+                        </div>
+</div>
+<div>
+<h4 class="font-headline-md text-body-base font-bold text-on-surface">Commerce Scout</h4>
+<p class="text-label-sm text-on-surface-variant opacity-70">Price tracking active for 3 items.</p>
+</div>
+</div>
+<!-- Privacy Agent -->
+<div class="liquid-glass p-6 rounded-xl flex flex-col gap-4 hover:translate-y-[-4px] transition-all duration-300 cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">shield</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-primary/5 text-label-sm font-label-sm text-primary border border-primary/10">
+                            Active
+                        </div>
+</div>
+<div>
+<h4 class="font-headline-md text-body-base font-bold text-on-surface">Shield Guardian</h4>
+<p class="text-label-sm text-on-surface-variant opacity-70">Blocking 12 trackers on current page.</p>
+</div>
+</div>
+<!-- Add New Agent -->
+<div class="border-2 border-dashed border-primary/20 p-6 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-primary/5 transition-all duration-300 cursor-pointer text-primary">
+<span class="material-symbols-outlined text-4xl">add_circle</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-widest">Deploy Agent</span>
+</div>
+</div>
+</section>
+<!-- Visual Context Section (Decorative) -->
+<section class="mt-24 w-full grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="relative h-64 rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" data-alt="A serene abstract digital landscape with soft undulating waves of translucent glass in shades of light cerulean and misty grey. The scene is bathed in a bright, ethereal light that creates a clean light-mode aesthetic. Smooth organic curves dominate the composition, conveying a sense of intelligence and fluid technology. The mood is calm, focused, and futuristic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUMVtP7xnl3iFAdyWOLcXXuMntQVcTt58Z8eKV5Ng-oS-U7p8Lla3sRtPVj8objN4l-Ofi-wpUoZmmGWN9qNiJTWmPpzOtVLdUBEblYeaGo38FPaNG7uADkxGN14uPYP6zu-hGTcDvufodg-5s27fBNJ7jkTgN0F8E-Y17siAiNFSTdBfRYCHeQ2WqIpVQg-G11bAh9gZMVu2mDvQMPbmcRNMq5KarTdkPHUEakCWsqqiA2ky9-VVeyIn1Mvc0skp950DDX0_stro"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-2">Memory Insight</p>
+<h4 class="font-headline-md text-headline-md text-on-surface">Browse through your knowledge graph</h4>
+</div>
+</div>
+<div class="relative h-64 rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" data-alt="A macro photograph of fluid liquid droplets interacting on a white frosted surface with high key lighting. The droplets are clear and reflect a soft blue glow, illustrating the concept of a liquid interface. The composition is minimalist with generous white space and low contrast shadows. The overall aesthetic is clean, sophisticated, and highly technological in a serene way." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLccyPWoiLIJpKllNryHVJY8CnILaE7Snc5i76nUVJ3m9wY_3DwcX1WrakoCYd_1QxtNP5E_n3j-wlRWvkZUNv3m0Nwhvp-o0pTXF1W8jaqo8lBvT76tz2oI4c0ohf0Pk13l_aQG0YBHfRuhnNlExRvzhj-sN486jYoGKchME-RCWxLOXyTjlB8ii6Nw6VXGBhvdB3m57VPJSH0PouEwFeQ-nx94UBFWOasfDUdrLGj3acPGjmPbee4kU9lCpuky3aT5ks_EZdo_k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-2">System Status</p>
+<h4 class="font-headline-md text-headline-md text-on-surface">Liquid engines running at 98% efficiency</h4>
+</div>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer (Hidden by default, structure represented for UI flow) -->
+<aside class="hidden fixed inset-y-0 left-0 z-[60] flex-col p-surface-padding w-80 rounded-r-xl bg-surface/60 backdrop-blur-[80px] border-r border-white/10 shadow-2xl">
+<div class="flex items-center gap-4 mb-10 px-4">
+<div class="w-12 h-12 rounded-full bg-primary-container">
+<img alt="User profile" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATnj77XszicNkofm88pFIIBT4wjGRKdT8jvutjUvYlApGDbvGa_GR78jfRcFhUN2ENn9w2JpEdG2Cy-PfqPvaS4A84iJ0FVQFSoPwJJNzYtWcjz9iUYe54zgXWVbWj1HAEKUmwwFKwdR5WJe2kopWT1t6jDe78StY5OisWeRJMBEt69R11o0uY2pYqsgYDtNOSF0aOJaNNH6FO1zyH_zd73WNhRnEHcHeDcrdu541XUaW3E0dXMnwMQXwx2rlfPm3rlodPJF7YQp8"/>
+</div>
+<div>
+<p class="font-body-base text-on-surface font-bold">Deep Researcher</p>
+<p class="text-label-sm text-on-surface-variant opacity-70">Pro Plan Active</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary bg-primary/5 font-bold hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Search History</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary/5 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>Agent Vault</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary/5 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span>Privacy Shields</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary/5 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</aside>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 py-4 bg-surface/40 backdrop-blur-[60px] border-t border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.04)] rounded-t-xl">
+<button class="bg-primary/10 text-primary rounded-full p-2 scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_app_logo</span>
+</button>
+<button class="text-on-secondary-container opacity-70 p-2 hover:opacity-100 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined">explore</span>
+</button>
+<button class="text-on-secondary-container opacity-70 p-2 hover:opacity-100 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined">tab</span>
+</button>
+<button class="text-on-secondary-container opacity-70 p-2 hover:opacity-100 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+<!-- Floating Command Bar Center (Desktop context) -->
+<div class="hidden md:flex fixed bottom-10 left-1/2 -translate-x-1/2 z-40 items-center gap-6 px-8 py-3 rounded-full liquid-glass-elevated shadow-2xl border border-white/30">
+<button class="flex items-center gap-2 text-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+<span class="text-label-sm font-label-sm font-bold uppercase tracking-tighter">New Tab</span>
+</button>
+<div class="h-6 w-px bg-on-surface/10"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+<div class="h-6 w-px bg-on-surface/10"></div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-bold uppercase tracking-tighter">Secure Connection</span>
+</div>
+</div>
+</body></html>

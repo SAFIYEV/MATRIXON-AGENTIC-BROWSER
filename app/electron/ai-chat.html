@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MATRIXON AI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#ffffff;
+  --bg2:#f8f9fb;
+  --sidebar-bg:#f1f3f6;
+  --surface:#ffffff;
+  --border:rgba(0,0,0,.08);
+  --text:#1a1a2e;
+  --text-dim:#6b7280;
+  --accent:#4f8cff;
+  --accent-dim:rgba(79,140,255,.08);
+  --accent-border:rgba(79,140,255,.22);
+  --accent-glow:rgba(79,140,255,.12);
+  --user-bubble:#e8f0fe;
+  --user-avatar:linear-gradient(135deg,#4f8cff,#6c63ff);
+  --bot-avatar:linear-gradient(135deg,#1a1a2e,#2d2b55);
+  --input-bg:#f4f5f7;
+  --input-border:rgba(0,0,0,.08);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.03);
+  --shadow-md:0 4px 12px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.04);
+  --radius:14px;
+  --radius-sm:10px;
+  --maxw:720px;
+  --sidebar-w:260px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;display:flex;overflow:hidden;font-size:14px;line-height:1.6}
+
+/* ═══ Animations ═══ */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px var(--accent-glow)}50%{box-shadow:0 0 20px var(--accent-glow),0 0 40px rgba(79,140,255,.06)}}
+@keyframes dotBounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+.animate-fade-in-up{animation:fadeInUp .4s cubic-bezier(.22,1,.36,1) both}
+.animate-fade-in{animation:fadeIn .3s ease both}
+.animate-slide-left{animation:slideInLeft .35s cubic-bezier(.22,1,.36,1) both}
+.animate-slide-right{animation:slideInRight .35s cubic-bezier(.22,1,.36,1) both}
+.animate-scale-in{animation:scaleIn .3s cubic-bezier(.22,1,.36,1) both}
+
+/* ═══ Sidebar ═══ */
+.sidebar{width:var(--sidebar-w);background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:relative;overflow:hidden}
+.sidebar::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--accent-glow),transparent);opacity:.5}
+.sidebar-brand{padding:18px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.sidebar-brand .logo{width:34px;height:34px;border-radius:10px;background:var(--bot-avatar);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow-md);transition:transform .2s ease}
+.sidebar-brand .logo:hover{transform:scale(1.05)}
+.sidebar-brand .logo svg{width:18px;height:18px}
+.sidebar-brand h1{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.sidebar-new{margin:14px 14px 10px;display:flex}
+.sidebar-new button{width:100%;padding:10px 14px;border:1px dashed var(--accent-border);background:var(--accent-dim);color:var(--accent);border-radius:var(--radius-sm);font-size:13px;cursor:pointer;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:var(--font);font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+.sidebar-new button:hover{border-color:var(--accent);background:rgba(79,140,255,.14);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.sidebar-new button svg{width:16px;height:16px;transition:transform .2s}
+.sidebar-new button:hover svg{transform:rotate(90deg)}
+.chat-list{flex:1;overflow-y:auto;padding:6px 10px}
+.chat-list::-webkit-scrollbar{width:4px}
+.chat-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:2px}
+.chat-item{display:flex;align-items:center;padding:10px 14px;border-radius:var(--radius-sm);cursor:pointer;margin-bottom:3px;transition:all .18s ease;position:relative;overflow:hidden;gap:10px}
+.chat-item .chat-icon{width:18px;height:18px;flex-shrink:0;color:var(--text-dim);opacity:.6;transition:all .18s}
+.chat-item span{flex:1;font-size:13px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .18s}
+.chat-item:hover{background:rgba(0,0,0,.04);transform:translateX(2px)}
+.chat-item:hover span{color:var(--text)}
+.chat-item:hover .chat-icon{opacity:1;color:var(--accent)}
+.chat-item.active{background:var(--accent-dim);border:1px solid var(--accent-border);box-shadow:var(--shadow-sm)}
+.chat-item.active span{color:var(--accent);font-weight:600}
+.chat-item.active .chat-icon{opacity:1;color:var(--accent)}
+.chat-item .del{display:none;position:absolute;right:10px;background:none;border:none;color:#e05050;font-size:15px;cursor:pointer;padding:3px 6px;border-radius:6px;transition:all .15s}
+.chat-item:hover .del{display:flex;align-items:center;justify-content:center;animation:fadeIn .15s ease}
+.chat-item .del:hover{background:rgba(220,50,50,.1);transform:scale(1.1)}
+.sidebar-actions{padding:8px 12px;border-top:1px solid var(--border);display:flex;gap:6px}
+.sidebar-action-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border:1px solid var(--border);background:var(--bg2);color:var(--text-dim);border-radius:var(--radius-sm);font-size:11.5px;font-weight:500;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.sidebar-action-btn:hover{color:var(--accent);border-color:var(--accent-border);background:var(--accent-dim);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.sidebar-action-btn svg{width:14px;height:14px;flex-shrink:0}
+.sidebar-footer{padding:14px 18px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-dim);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.sidebar-footer svg{width:14px;height:14px;opacity:.6}
+
+/* ═══ Main ═══ */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+
+/* Top bar */
+.top-bar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0;backdrop-filter:blur(8px)}
+.top-bar .model-badge{font-size:11.5px;padding:5px 12px;border-radius:20px;border:1px solid var(--accent-border);color:var(--accent);font-weight:600;letter-spacing:.01em;background:var(--accent-dim);display:flex;align-items:center;gap:6px;transition:all .2s}
+.top-bar .model-badge svg{width:14px;height:14px}
+.top-bar .model-badge:hover{box-shadow:0 0 12px var(--accent-glow)}
+.top-bar .status{font-size:12px;color:var(--text-dim);margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:500}
+.top-bar .status .dot{width:7px;height:7px;border-radius:50%;background:#34d399;flex-shrink:0;transition:all .3s}
+.top-bar .status.active .dot{background:var(--accent);animation:glow 1.8s ease-in-out infinite}
+.top-bar .status.active{color:var(--accent)}
+
+/* Chat area */
+.chat-area{flex:1;overflow-y:auto;padding:28px 24px 20px;scroll-behavior:smooth}
+.chat-area::-webkit-scrollbar{width:5px}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(0,0,0,.08);border-radius:3px}
+
+.message{max-width:var(--maxw);margin:0 auto 20px;display:flex;gap:14px;align-items:flex-start;animation:fadeInUp .35s cubic-bezier(.22,1,.36,1) both}
+.message .avatar{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .2s}
+.message .avatar:hover{transform:scale(1.08)}
+.message .avatar svg{width:18px;height:18px}
+.message.user .avatar{background:var(--user-avatar);color:#fff}
+.message.assistant .avatar{background:var(--bot-avatar);color:#fff}
+.message .bubble{flex:1;min-width:0}
+.message .sender{font-size:11.5px;font-weight:600;margin-bottom:5px;color:var(--text-dim);display:flex;align-items:center;gap:8px}
+.message.assistant .sender{color:var(--text)}
+.message .sender .model-tag{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);color:var(--accent);font-weight:500}
+.message .body{color:var(--text);font-size:14px;line-height:1.75;word-wrap:break-word;overflow-wrap:break-word}
+.message.user .body{background:var(--user-bubble);padding:12px 16px;border-radius:var(--radius) var(--radius) var(--radius) 4px;box-shadow:var(--shadow-sm)}
+.message.assistant .body{padding:4px 0}
+.message .body p{margin:6px 0}
+.message .body ul,.message .body ol{margin:6px 0;padding-left:1.5em}
+.message .body li{margin:3px 0}
+.message .body h1,.message .body h2,.message .body h3{margin:14px 0 6px;font-weight:700;color:var(--text)}
+.message .body h1{font-size:18px} .message .body h2{font-size:16px} .message .body h3{font-size:14.5px}
+.message .body code{background:rgba(0,0,0,.05);padding:2px 7px;border-radius:5px;font-size:12.5px;font-family:'JetBrains Mono','Fira Code',monospace;color:#d63384}
+.message .body pre{background:#f8f9fb;border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 18px;overflow-x:auto;margin:12px 0;font-size:12.5px;line-height:1.6;box-shadow:inset 0 1px 3px rgba(0,0,0,.03)}
+.message .body pre code{background:none;padding:0;color:var(--text)}
+.message .body blockquote{border-left:3px solid var(--accent);padding-left:14px;color:var(--text-dim);margin:10px 0;font-style:italic}
+.message .body strong{color:var(--text);font-weight:650}
+.message .body em{color:var(--text-dim)}
+.message .file-attach{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text-dim);margin:4px 4px 4px 0;transition:all .15s}
+.message .file-attach:hover{border-color:var(--accent-border);background:var(--accent-dim)}
+.message img.attach-img{max-width:300px;max-height:220px;border-radius:var(--radius-sm);border:1px solid var(--border);margin:10px 0;display:block;box-shadow:var(--shadow-sm);transition:transform .2s}
+.message img.attach-img:hover{transform:scale(1.02)}
+
+.tool-status{max-width:var(--maxw);margin:0 auto 14px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--accent);font-style:normal;font-weight:500;border:1px solid var(--accent-border);background:var(--accent-dim);border-radius:var(--radius-sm);animation:fadeInUp .3s ease both}
+.tool-status svg{width:16px;height:16px;flex-shrink:0;animation:pulse 1.4s ease-in-out infinite}
+
+.typing-dots{display:inline-flex;gap:4px;padding:8px 4px;align-items:center}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:dotBounce 1.4s infinite ease-in-out both}
+.typing-dots span:nth-child(1){animation-delay:-.32s}
+.typing-dots span:nth-child(2){animation-delay:-.16s}
+
+.sources{max-width:var(--maxw);margin:0 auto 20px;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);font-size:12.5px;color:var(--text-dim);animation:fadeInUp .3s ease both;box-shadow:var(--shadow-sm)}
+.sources a{color:var(--accent);text-decoration:none;font-weight:500;transition:all .15s}
+.sources a:hover{text-decoration:underline;color:#3570db}
+
+.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:40px;animation:fadeInUp .5s cubic-bezier(.22,1,.36,1) both}
+.empty-state .logo-big{width:64px;height:64px;border-radius:18px;background:var(--bot-avatar);display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:10px;box-shadow:var(--shadow-lg);animation:float 4s ease-in-out infinite}
+.empty-state .logo-big svg{width:30px;height:30px}
+.empty-state h2{font-size:22px;font-weight:700;color:var(--text)}
+.empty-state p{font-size:13.5px;color:var(--text-dim);max-width:380px;line-height:1.7}
+
+/* ═══ Input area ═══ */
+.input-area{border-top:1px solid var(--border);background:var(--bg);padding:18px 24px 14px;flex-shrink:0}
+.input-wrapper{max-width:var(--maxw);margin:0 auto;position:relative}
+.input-row{display:flex;align-items:flex-end;gap:10px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:var(--radius);padding:10px 14px;transition:all .25s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow-sm)}
+.input-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow),var(--shadow-md);background:#fff}
+.attach-btn{background:none;border:none;color:var(--text-dim);cursor:pointer;padding:7px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.attach-btn:hover{color:var(--accent);background:var(--accent-dim);transform:scale(1.08)}
+.attach-btn svg{width:18px;height:18px}
+#input{flex:1;border:none;background:transparent;color:var(--text);font-size:14px;font-family:var(--font);resize:none;outline:none;min-height:22px;max-height:160px;line-height:1.55;padding:4px 0}
+#input::placeholder{color:var(--text-dim);opacity:.7}
+.send-btn{width:36px;height:36px;border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--accent);color:#fff;flex-shrink:0;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 8px rgba(79,140,255,.3)}
+.send-btn:hover{filter:brightness(1.08);transform:scale(1.06) translateY(-1px);box-shadow:0 4px 16px rgba(79,140,255,.35)}
+.send-btn:active{transform:scale(.95)}
+.send-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.send-btn svg{width:16px;height:16px}
+.stop-btn{position:absolute;right:14px;top:-44px;border:1px solid rgba(239,68,68,.25);background:rgba(239,68,68,.06);color:#ef4444;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);transition:all .2s;display:flex;align-items:center;gap:6px;animation:fadeIn .2s ease;font-family:var(--font)}
+.stop-btn:hover{background:rgba(239,68,68,.12);transform:scale(1.03)}
+.stop-btn svg{width:14px;height:14px}
+.attach-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.attach-preview:empty{display:none}
+.ap-item{display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text-dim);animation:scaleIn .2s ease;transition:all .15s}
+.ap-item:hover{border-color:var(--accent-border)}
+.ap-item .ap-rm{background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:0 3px;transition:transform .15s}
+.ap-item .ap-rm:hover{transform:scale(1.2)}
+.input-footer{max-width:var(--maxw);margin:8px auto 0;text-align:center;font-size:11px;color:var(--text-dim);opacity:.55}
+
+.thinking{animation:pulse 1.2s ease-in-out infinite}
+.katex-display{margin:.6rem 0!important}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <h1>MATRIXON AI</h1>
+  </div>
+  <div class="sidebar-new"><button id="newChatBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Новый чат</button></div>
+  <div class="chat-list" id="chatList"></div>
+  <div class="sidebar-actions">
+    <button class="sidebar-action-btn" id="exportBtn" title="Экспорт чатов">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Экспорт</span>
+    </button>
+    <button class="sidebar-action-btn" id="importBtn" title="Импорт чатов">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>Импорт</span>
+    </button>
+    <input type="file" id="importFileInput" accept=".json,application/json" hidden/>
+  </div>
+  <div class="sidebar-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M12 8v8m-4-4h8"/></svg>Локально на устройстве</div>
+</div>
+
+<div class="main">
+  <div class="top-bar">
+    <span class="model-badge" id="modelBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>Llama-3.2-1B-Instruct-q4_k_m</span>
+    <span class="status" id="statusText"><span class="dot"></span>Готов</span>
+  </div>
+
+  <div class="chat-area" id="chatArea">
+    <div class="empty-state" id="emptyState">
+      <div class="logo-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h2>MATRIXON AI</h2>
+      <p>Задайте вопрос — ИИ ищет в интернете, читает открытые вкладки и открывает сайты. Всё работает на вашем устройстве.</p>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-wrapper">
+      <div class="input-row">
+        <button class="attach-btn" id="attachBtn" title="Прикрепить файл">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <input type="file" id="fileInput" multiple hidden/>
+        <textarea id="input" rows="1" placeholder="Напишите сообщение…" autofocus></textarea>
+        <button class="send-btn" id="sendBtn" title="Отправить">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <div class="attach-preview" id="attachPreview"></div>
+    </div>
+    <div class="input-footer">MATRIXON может ошибаться. Проверяйте важную информацию.</div>
+  </div>
+</div>
+
+<script>
+;(function(){
+  var ai = window.matrixonAi
+  if (!ai) { document.body.innerHTML='<div class="empty-state"><h2>Error</h2><p>Bridge not available</p></div>'; return }
+
+  /* ── state ── */
+  var allChats = [], activeChatId = null, streaming = false
+  var currentSessionId = null, currentAssistantEl = null, currentAssistantText = ''
+  var sourceUrls = [], stopBtn = null, pendingFiles = []
+
+  /* ── DOM ── */
+  var chatArea = document.getElementById('chatArea')
+  var emptyState = document.getElementById('emptyState')
+  var inputEl = document.getElementById('input')
+  var sendBtn = document.getElementById('sendBtn')
+  var newChatBtn = document.getElementById('newChatBtn')
+  var statusText = document.getElementById('statusText')
+  var modelBadge = document.getElementById('modelBadge')
+  var chatList = document.getElementById('chatList')
+  var attachBtn = document.getElementById('attachBtn')
+  var fileInput = document.getElementById('fileInput')
+  var attachPreview = document.getElementById('attachPreview')
+
+  var TOOL_DEFS = [
+    {type:'function',function:{name:'open_url',description:'Open a URL in the browser IMMEDIATELY. Use when user asks to open a website/radio/service and you know the URL.',parameters:{type:'object',properties:{url:{type:'string',description:'Full URL'}},required:['url']}}},
+    {type:'function',function:{name:'web_search',description:'Search the internet. Only use when you genuinely need info you don\'t know.',parameters:{type:'object',properties:{query:{type:'string',description:'Search query'}},required:['query']}}},
+    {type:'function',function:{name:'read_page',description:'Read the currently open browser tab.',parameters:{type:'object',properties:{},required:[]}}},
+    {type:'function',function:{name:'fetch_url',description:'Fetch a web page by URL without opening it.',parameters:{type:'object',properties:{url:{type:'string',description:'URL'}},required:['url']}}}
+  ]
+  var TOOL_STATUS = {web_search:'Ищу в интернете…',read_page:'Читаю страницу…',open_url:'Открываю…',fetch_url:'Загружаю страницу…'}
+  var MAX_ITERATIONS = 6, STORAGE_KEY = 'matrixon_ai_chats', ACTIVE_KEY = 'matrixon_ai_active'
+
+  var ICON_CHAT = '<svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>'
+  var ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+  var ICON_BOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+  var ICON_TOOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+
+  /* ── persistence ── */
+  function saveAll(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(allChats));localStorage.setItem(ACTIVE_KEY,activeChatId||'')}catch(_){}}
+  function loadAll(){try{var r=localStorage.getItem(STORAGE_KEY);if(r)allChats=JSON.parse(r);if(!Array.isArray(allChats))allChats=[]}catch(_){allChats=[]}activeChatId=localStorage.getItem(ACTIVE_KEY)||null;if(!allChats.length)createChat();if(!allChats.find(function(c){return c.id===activeChatId}))activeChatId=allChats[0].id}
+  function createChat(){var c={id:Date.now()+'_'+Math.random().toString(36).slice(2,6),title:'Новый чат',messages:[]};allChats.unshift(c);activeChatId=c.id;saveAll();return c}
+  function getActive(){return allChats.find(function(c){return c.id===activeChatId})||allChats[0]}
+  function deleteChat(id){allChats=allChats.filter(function(c){return c.id!==id});if(!allChats.length)createChat();if(activeChatId===id)activeChatId=allChats[0].id;saveAll();renderSidebar();renderChat()}
+  function titleFromMsg(msgs){var f=msgs.find(function(m){return m.role==='user'});if(!f)return'Новый чат';var t=f.content.replace(/\n/g,' ').trim();return t.length>35?t.slice(0,32)+'…':t}
+
+  /* ── sidebar ── */
+  function renderSidebar(){
+    chatList.innerHTML=''
+    allChats.forEach(function(c,idx){
+      var d=document.createElement('div');d.className='chat-item'+(c.id===activeChatId?' active':'')
+      d.style.animationDelay=(idx*30)+'ms'
+      d.innerHTML=ICON_CHAT+'<span>'+escapeHtml(c.title)+'</span><button class="del" title="Удалить">×</button>'
+      d.querySelector('span').onclick=function(){switchChat(c.id)}
+      d.querySelector('.del').onclick=function(e){e.stopPropagation();deleteChat(c.id)}
+      chatList.appendChild(d)
+    })
+  }
+  function switchChat(id){if(streaming)abortCurrent();activeChatId=id;saveAll();renderSidebar();renderChat()}
+
+  /* ── helpers ── */
+  function setStatus(t,active){statusText.innerHTML='<span class="dot"></span>'+escapeHtml(t);statusText.className='status'+(active?' active thinking':'')}
+  function scrollBottom(){chatArea.scrollTop=chatArea.scrollHeight}
+  function escapeHtml(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+  function renderMarkdown(text){
+    var h=escapeHtml(text)
+    h=h.replace(/```(\w*)\n([\s\S]*?)```/g,function(_,l,c){return'<pre><code>'+c+'</code></pre>'})
+    h=h.replace(/`([^`\n]+)`/g,'<code>$1</code>')
+    h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    h=h.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g,'<em>$1</em>')
+    h=h.replace(/^### (.+)$/gm,'<h3>$1</h3>')
+    h=h.replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    h=h.replace(/^# (.+)$/gm,'<h1>$1</h1>')
+    h=h.replace(/^&gt; (.+)$/gm,'<blockquote>$1</blockquote>')
+    h=h.replace(/^[-*] (.+)$/gm,'<li>$1</li>')
+    h=h.replace(/^\d+\. (.+)$/gm,'<li>$1</li>')
+    h=h.replace(/(<li>[\s\S]*?<\/li>)/g,'<ul>$1</ul>').replace(/<\/ul>\s*<ul>/g,'')
+    h=h.replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')
+    h='<p>'+h+'</p>'
+    h=h.replace(/<p>\s*<\/p>/g,'').replace(/<p>\s*(<h[123]>)/g,'$1').replace(/(<\/h[123]>)\s*<\/p>/g,'$1')
+    h=h.replace(/<p>\s*(<pre>)/g,'$1').replace(/(<\/pre>)\s*<\/p>/g,'$1')
+    h=h.replace(/<p>\s*(<ul>)/g,'$1').replace(/(<\/ul>)\s*<\/p>/g,'$1')
+    h=h.replace(/<p>\s*(<blockquote>)/g,'$1').replace(/(<\/blockquote>)\s*<\/p>/g,'$1')
+    return h
+  }
+
+  function renderKatex(el){
+    if(typeof renderMathInElement==='function'){
+      try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(_){}
+    }
+  }
+
+  function addMessage(role, content, extra){
+    if(emptyState){emptyState.remove();emptyState=null}
+    var div=document.createElement('div');div.className='message '+role
+    var avatarIcon = role==='user'?ICON_USER:ICON_BOT
+    var senderName = role==='user'?'Вы':'MATRIXON AI'
+    var modelTag = role==='assistant'?'<span class="model-tag">'+escapeHtml(modelBadge.textContent.replace(/^.*?(?=Llama|local)/i,''))+'</span>':''
+    var bodyHtml = renderMarkdown(content)
+    if(extra&&extra.files){
+      extra.files.forEach(function(f){
+        if(f.type&&f.type.startsWith('image/')&&f.dataUrl) bodyHtml+='<img class="attach-img" src="'+f.dataUrl+'" alt="'+escapeHtml(f.name)+'"/>'
+        else bodyHtml+='<span class="file-attach">📎 '+escapeHtml(f.name)+'</span>'
+      })
+    }
+    div.innerHTML='<div class="avatar">'+avatarIcon+'</div><div class="bubble"><div class="sender">'+senderName+' '+modelTag+'</div><div class="body">'+bodyHtml+'</div></div>'
+    chatArea.appendChild(div);renderKatex(div.querySelector('.body'));scrollBottom()
+    return div
+  }
+
+  function addToolStatus(text){
+    var div=document.createElement('div');div.className='tool-status'
+    div.innerHTML=ICON_TOOL+'<span>'+escapeHtml(text)+'</span>'
+    chatArea.appendChild(div);scrollBottom();return div
+  }
+
+  function showSources(){
+    if(!sourceUrls.length)return
+    var div=document.createElement('div');div.className='sources'
+    var h='<strong>Источники:</strong> '
+    sourceUrls.forEach(function(u,i){h+='<a href="#" data-url="'+escapeHtml(u)+'">[' +(i+1)+']</a> '})
+    div.innerHTML=h
+    div.addEventListener('click',function(e){if(e.target.dataset.url){e.preventDefault();ai.agentInvoke({tool:'tabs.agentNavigate',args:{input:e.target.dataset.url}})}})
+    chatArea.appendChild(div);scrollBottom()
+  }
+
+  function renderChat(){
+    var c=getActive();chatArea.innerHTML='';emptyState=null
+    if(!c||!c.messages.length){
+      chatArea.innerHTML='<div class="empty-state" id="emptyState"><div class="logo-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><h2>MATRIXON AI</h2><p>Задайте вопрос — ИИ ищет в интернете, читает вкладки и открывает сайты.</p></div>'
+      emptyState=document.getElementById('emptyState');return
+    }
+    c.messages.forEach(function(m){if(m.role==='user'||m.role==='assistant')addMessage(m.role,m.content,m._extra)})
+    scrollBottom()
+  }
+
+  /* ── file attach ── */
+  attachBtn.onclick=function(){fileInput.click()}
+  fileInput.onchange=function(){
+    Array.from(fileInput.files||[]).forEach(function(f){
+      var entry={name:f.name,type:f.type,size:f.size,textContent:null,dataUrl:null}
+      if(f.type.startsWith('image/')){var r=new FileReader();r.onload=function(){entry.dataUrl=r.result;renderAttachPreview()};r.readAsDataURL(f)}
+      else{var r2=new FileReader();r2.onload=function(){entry.textContent=r2.result;renderAttachPreview()};r2.readAsText(f)}
+      pendingFiles.push(entry)
+    });fileInput.value='';renderAttachPreview()
+  }
+  function renderAttachPreview(){
+    attachPreview.innerHTML=''
+    pendingFiles.forEach(function(f,i){
+      var s=document.createElement('span');s.className='ap-item'
+      s.innerHTML='📎 '+escapeHtml(f.name)+' <button class="ap-rm" data-i="'+i+'">×</button>'
+      s.querySelector('.ap-rm').onclick=function(){pendingFiles.splice(i,1);renderAttachPreview()}
+      attachPreview.appendChild(s)
+    })
+  }
+
+  /* ── stop ── */
+  function createStopBtn(){if(stopBtn)return;stopBtn=document.createElement('button');stopBtn.className='stop-btn';stopBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Остановить';stopBtn.onclick=function(){abortCurrent()};document.querySelector('.input-wrapper').appendChild(stopBtn)}
+  function removeStopBtn(){if(stopBtn){stopBtn.remove();stopBtn=null}}
+  function abortCurrent(){if(currentSessionId)ai.abortStream(currentSessionId);currentSessionId=null;streaming=false;removeStopBtn();setStatus('Готов',false);sendBtn.disabled=false}
+
+  /* ── auto-resize ── */
+  function autoResize(){inputEl.style.height='auto';inputEl.style.height=Math.min(inputEl.scrollHeight,160)+'px'}
+  inputEl.addEventListener('input',autoResize)
+
+  /* ── tools ── */
+  async function executeToolCall(fnName,rawArgs){
+    var args={};try{args=JSON.parse(rawArgs||'{}')}catch(_){}
+    if(fnName==='open_url'){var url=typeof args.url==='string'?args.url:'';var inv=await ai.agentInvoke({tool:'tabs.agentNavigate',args:{input:url}});return inv.ok?'Opened: '+url:'Failed: '+(inv.message||'')}
+    if(fnName==='web_search'){var q=typeof args.query==='string'?args.query:'';var inv2=await ai.agentInvoke({tool:'research.run',args:{query:q,mode:'quick'}});if(!inv2.ok)return'Search failed: '+(inv2.message||'');var data=inv2.data;if(data.sources)data.sources.forEach(function(s){if(s.url&&sourceUrls.indexOf(s.url)<0)sourceUrls.push(s.url)});if(data.chunks&&data.chunks.length)return data.chunks.slice(0,5).map(function(c){return'['+c.rank+'] '+c.title+'\n'+c.url+'\n'+c.excerpt.slice(0,2000)}).join('\n\n');if(data.sources&&data.sources.length)return data.sources.slice(0,8).map(function(s){return'['+s.rank+'] '+s.title+' — '+s.url}).join('\n');return'No results.'}
+    if(fnName==='read_page'){var inv3=await ai.agentInvoke({tool:'tabs.readPage',args:{}});if(!inv3.ok)return'Cannot read: '+(inv3.message||'');var pd=inv3.data;return pd.text&&pd.text.trim()?'Title: '+(pd.title||'')+'\nURL: '+(pd.url||'')+'\n\n'+pd.text.slice(0,60000):'Page empty.'}
+    if(fnName==='fetch_url'){var furl=typeof args.url==='string'?args.url:'';var inv4=await ai.agentInvoke({tool:'page.read',args:{url:furl}});if(!inv4.ok)return'Failed: '+(inv4.message||'');var fd=inv4.data;return'Title: '+(fd.title||'')+'\n'+(fd.text||'').slice(0,60000)}
+    return'Unknown tool: '+fnName
+  }
+
+  /* ── stream ── */
+  async function runStream(apiMessages){
+    return new Promise(function(resolve){
+      var collected={content:'',toolCalls:null,error:null},resolved=false
+      var offChunk=ai.onStreamChunk(function(data){
+        if(data.sessionId!==currentSessionId)return
+        if(data.type==='content'){collected.content+=data.text;currentAssistantText+=data.text;if(currentAssistantEl){var b=currentAssistantEl.querySelector('.body');if(b){b.innerHTML=renderMarkdown(currentAssistantText);renderKatex(b)}}scrollBottom()}
+        else if(data.type==='tool_calls'){collected.toolCalls=data.calls}
+        else if(data.type==='error'){collected.error=data.message}
+        else if(data.type==='done'){if(!resolved){resolved=true;offChunk();resolve(collected)}}
+      })
+      ai.startStream({messages:apiMessages,systemPrompt:'You are MATRIXON AI, a helpful and fast assistant. You have tools: open_url, web_search, read_page, fetch_url. IMPORTANT: When user asks to open a site/radio/service, call open_url IMMEDIATELY with the URL — do NOT search first if URL is well-known. Answer in the user\'s language. Be concise but thorough. For math use LaTeX ($inline$ or $$block$$).',temperature:0.7,tools:TOOL_DEFS}).then(function(res){
+        if(!res.ok){if(!resolved){resolved=true;offChunk();resolve({content:'',error:res.message||'Failed'})}}
+        else currentSessionId=res.sessionId
+      }).catch(function(e){if(!resolved){resolved=true;offChunk();resolve({content:'',error:String(e.message||e)})}})
+    })
+  }
+
+  /* ── send ── */
+  async function send(){
+    var text=inputEl.value.trim()
+    if((!text&&!pendingFiles.length)||streaming)return
+    streaming=true;sendBtn.disabled=true;sourceUrls=[];inputEl.value='';autoResize();createStopBtn()
+
+    var chat=getActive()
+    var fileInfo=pendingFiles.length?pendingFiles.slice():null;pendingFiles=[];renderAttachPreview()
+
+    var contentForModel=text
+    if(fileInfo){
+      var parts=[];fileInfo.forEach(function(f){if(f.textContent)parts.push('[File: '+f.name+']\n'+f.textContent.slice(0,50000));else if(f.dataUrl)parts.push('[Image: '+f.name+'] (attached)');else parts.push('[File: '+f.name+'] (binary)')})
+      if(parts.length)contentForModel=(text?text+'\n\n':'')+parts.join('\n\n')
+    }
+
+    var userMsg={role:'user',content:contentForModel,_extra:fileInfo?{files:fileInfo}:undefined}
+    chat.messages.push(userMsg);chat.title=titleFromMsg(chat.messages);saveAll();renderSidebar()
+    addMessage('user',text||(fileInfo?'(файл)':''),userMsg._extra)
+
+    setStatus('Думаю…',true)
+    await ai.wakeAi()
+    var boot=await ai.getBootstrap()
+    if(!boot.running){var err='Модель загружается. Подождите.';chat.messages.push({role:'assistant',content:err});addMessage('assistant',err);saveAll();streaming=false;sendBtn.disabled=false;removeStopBtn();setStatus('Готов',false);return}
+
+    if(boot.inference&&boot.inference.model)modelBadge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'+escapeHtml(boot.inference.model)
+
+    currentAssistantText='';currentAssistantEl=addMessage('assistant','')
+    var apiMessages=chat.messages.filter(function(m){return m.role==='user'||m.role==='assistant'}).map(function(m){return{role:m.role,content:m.content}})
+
+    for(var iter=0;iter<MAX_ITERATIONS;iter++){
+      var result=await runStream(apiMessages)
+      if(result.error){if(currentAssistantEl){var b=currentAssistantEl.querySelector('.body');if(b){b.innerHTML=renderMarkdown(currentAssistantText||'Ошибка: '+result.error);renderKatex(b)}}chat.messages.push({role:'assistant',content:currentAssistantText||result.error});break}
+      if(!result.toolCalls||!result.toolCalls.length){chat.messages.push({role:'assistant',content:currentAssistantText});break}
+      var aMsg={role:'assistant',content:result.content||'',tool_calls:result.toolCalls};apiMessages.push(aMsg)
+      for(var ti=0;ti<result.toolCalls.length;ti++){
+        var tc=result.toolCalls[ti];var st=TOOL_STATUS[tc.function.name]||tc.function.name+'…'
+        setStatus(st,true);var statusEl=addToolStatus(st)
+        var toolResult;try{toolResult=await executeToolCall(tc.function.name,tc.function.arguments)}catch(e){toolResult='Error: '+String(e.message||e)}
+        if(toolResult.length>60000)toolResult=toolResult.slice(0,60000)
+        apiMessages.push({role:'tool',content:toolResult,tool_call_id:tc.id,name:tc.function.name})
+        statusEl.remove()
+      }
+      setStatus('Думаю…',true);currentAssistantText='';currentAssistantEl=addMessage('assistant','')
+    }
+    showSources();saveAll();renderSidebar()
+    streaming=false;currentSessionId=null;sendBtn.disabled=false;removeStopBtn();setStatus('Готов',false)
+  }
+
+  /* ── export / import ── */
+  var importFileInput = document.getElementById('importFileInput')
+
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    var data={version:1,exportedAt:new Date().toISOString(),chats:allChats}
+    var json=JSON.stringify(data,null,2)
+    var blob=new Blob([json],{type:'application/json;charset=utf-8'})
+    var url=URL.createObjectURL(blob)
+    var a=document.createElement('a')
+    a.href=url;a.download='matrixon-ai-chats-'+new Date().toISOString().slice(0,10)+'.json'
+    a.click();URL.revokeObjectURL(url)
+  })
+
+  document.getElementById('importBtn').addEventListener('click',function(){
+    importFileInput.click()
+  })
+
+  importFileInput.addEventListener('change',function(){
+    var file=importFileInput.files&&importFileInput.files[0]
+    importFileInput.value=''
+    if(!file)return
+    var reader=new FileReader()
+    reader.onload=function(){
+      try{
+        var text=reader.result
+        var data=JSON.parse(text)
+        var imported=null
+        if(data&&Array.isArray(data.chats))imported=data.chats
+        else if(Array.isArray(data))imported=data
+        if(!imported||!imported.length){alert('Файл не содержит чатов.');return}
+        var count=0
+        imported.forEach(function(c){
+          if(!c||!c.id||!Array.isArray(c.messages))return
+          if(allChats.find(function(x){return x.id===c.id}))return
+          allChats.push(c);count++
+        })
+        if(count===0){alert('Все чаты из файла уже существуют.');return}
+        saveAll();renderSidebar();renderChat()
+        alert('Импортировано чатов: '+count)
+      }catch(e){alert('Ошибка чтения файла: '+e.message)}
+    }
+    reader.readAsText(file,'utf-8')
+  })
+
+  /* ── events ── */
+  sendBtn.addEventListener('click',function(){send()})
+  inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}})
+  newChatBtn.addEventListener('click',function(){if(streaming)abortCurrent();createChat();renderSidebar();renderChat()})
+
+  /* ── init ── */
+  loadAll();renderSidebar();renderChat()
+  ai.wakeAi().then(function(){ai.getBootstrap().then(function(b){if(b&&b.inference&&b.inference.model)modelBadge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'+escapeHtml(b.inference.model)})})
+})()
+</script>
+</body>
+</html>

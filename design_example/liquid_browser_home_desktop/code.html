@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Browser | Intelligent Web</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&amp;family=Geist:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-tint": "#4c6172",
+                    "on-secondary-fixed-variant": "#3d484f",
+                    "secondary-fixed": "#d8e4ec",
+                    "on-primary-fixed-variant": "#35495a",
+                    "tertiary-fixed-dim": "#c1c7cf",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed-variant": "#41474e",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-container": "#fcfcff",
+                    "primary-fixed-dim": "#b4c9dd",
+                    "primary-fixed": "#cfe5fa",
+                    "secondary-fixed-dim": "#bcc8d0",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary-container": "#fcfcff",
+                    "outline-variant": "#c3c7cc",
+                    "on-primary-fixed": "#061d2d",
+                    "outline": "#73777c",
+                    "on-tertiary-fixed": "#161c22",
+                    "secondary-container": "#d5e1ea",
+                    "primary-container": "#627789",
+                    "on-secondary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "primary": "#4a5e70",
+                    "on-secondary-container": "#59646b",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#b4c9dd",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container": "#eceef0",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-container": "#6f757c",
+                    "surface-variant": "#e0e3e5",
+                    "secondary": "#546067",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary-fixed": "#121d23",
+                    "on-background": "#191c1e",
+                    "tertiary": "#565d63",
+                    "tertiary-fixed": "#dde3eb",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "40px",
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "surface-padding": "1.5rem"
+            },
+            "fontFamily": {
+                    "mono-code": ["Geist"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-base": ["Hanken Grotesk"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "mono-code": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(60px);
+            -webkit-backdrop-filter: blur(60px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .liquid-glass-elevated {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(80px);
+            -webkit-backdrop-filter: blur(80px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.04);
+        }
+        body {
+            background: linear-gradient(135deg, #f7f9fb 0%, #e6e8ea 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-surface/40 backdrop-blur-[60px] border-r border-on-surface/5 z-30 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col gap-6 p-margin pt-10 h-full">
+<div class="flex flex-col gap-1">
+<span class="font-headline-md text-headline-md text-on-surface">Lumina</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Intelligent Web</span>
+</div>
+<nav class="flex flex-col gap-2 mt-8">
+<!-- Search Item (Active) -->
+<a class="flex items-center gap-4 px-4 py-3 bg-primary/10 text-primary rounded-xl font-medium transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-base">Search</span>
+</a>
+<!-- Other Items -->
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant rounded-xl transition-all duration-300 hover:bg-primary/5 hover:scale-[1.02] active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-base">Agent Vault</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant rounded-xl transition-all duration-300 hover:bg-primary/5 hover:scale-[1.02] active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-base">History</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant rounded-xl transition-all duration-300 hover:bg-primary/5 hover:scale-[1.02] active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-base">Settings</span>
+</a>
+</nav>
+<div class="mt-auto flex items-center gap-3 p-4 liquid-glass rounded-2xl">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container/20 border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a thoughtful researcher in a minimalist studio. The lighting is soft and high-key, reflecting a bright and airy atmosphere. The color palette consists of muted greys and soft whites, with a high-end, clean aesthetic consistent with a modern glassmorphism UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTI7jd8RnYM2D3Gfc68YcKJ37_V8ZUk-3sd3F8RCNTXKLKEqB6iOw8OmNV70J6C48D_K4vmI0vosbYiuGjDDzRnDSFDZGYQjSVHeeSnVyHtRdMzvrCYX9ax51COa2W20OiQpT_a_pJkD0AYhgFvb7fu4Mh6GKMlodBqySb4QvonN31C567nvLgKtzHNh5hRToVqdWHxLD2QoAnHW-DJcTxh4gjosiMSB8mf959H07VWYQLIs-m48FpkywvZrkAEA3nN1rsOc1uFD8"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface font-bold">Researcher</span>
+<span class="text-[10px] text-on-surface-variant opacity-70">Pro Plan</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 z-20 bg-surface/40 backdrop-blur-[60px] border-b border-on-surface/5 shadow-[0_20px_40px_rgba(0,0,0,0.04)] px-10 py-3 flex justify-between items-center">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md text-on-surface">Lumina Browser</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary/5 transition-all duration-300 text-on-surface-variant">
+<span class="material-symbols-outlined">star</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/5 transition-all duration-300 text-on-surface-variant">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/5 transition-all duration-300 text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-72 pt-24 pb-12 px-margin min-h-screen relative overflow-hidden">
+<!-- Hero Section -->
+<section class="relative rounded-[32px] overflow-hidden mb-12 h-[400px] flex items-center justify-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A soft, flowing abstract background featuring ethereal waves of light blue, soft grey, and pale lavender. The visual style mimics liquid glass or silk moving in a zero-gravity environment. The lighting is high-key and diffused, creating a serene and intelligent atmosphere perfect for a professional browser workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhhrpRbnFRcPUpCTIYpp1FYCOC7VdYLEsuH6_skPGKOLePQoAluP_97ebsNzMvIfH4ZFPSh6LBBI7SUn6tTSSxDlxtVuwe8Hoc5DPJg4NGXo5FJbpOzYnw7xmhEPLLC0b8KojcaRD8c-b3qdD2Wy1-K-raLC9weySOIAvnqhlRZYQbHgW42kcnzbstf_CcgYqYQdiFNfHhzI4R062PoqqoVhZD7iv3pTop3hjJRpUsIw7ncXTcUzHK4Sk0rfM3SlXdvpC3Z2clB0"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface/80"></div>
+</div>
+<div class="relative z-10 text-center space-y-8 max-w-2xl w-full px-gutter">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Good morning, Researcher</h1>
+<!-- Agentic Search Bar -->
+<div class="liquid-glass-elevated rounded-full p-2 flex items-center shadow-xl group transition-all duration-500 hover:bg-white/70">
+<div class="pl-6 text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-[28px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface text-lg px-4 py-3 placeholder:text-on-surface-variant/50" placeholder="Ask Lumina anything..." type="text"/>
+<button class="bg-primary text-on-primary rounded-full px-6 py-3 font-medium transition-all duration-300 hover:brightness-110 active:scale-95 flex items-center gap-2">
+<span>Search</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="flex justify-center gap-4">
+<span class="px-3 py-1 liquid-glass rounded-full text-label-sm text-on-surface-variant border border-on-surface/5">Summarize Paper</span>
+<span class="px-3 py-1 liquid-glass rounded-full text-label-sm text-on-surface-variant border border-on-surface/5">Market Analysis</span>
+<span class="px-3 py-1 liquid-glass rounded-full text-label-sm text-on-surface-variant border border-on-surface/5">Code Review</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid of Active Agents -->
+<section class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                    Active Agents
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</h2>
+</div>
+<!-- Deep Researcher -->
+<div class="col-span-12 md:col-span-6 lg:col-span-5 liquid-glass rounded-[24px] p-8 group transition-all duration-500 hover:bg-white/50 hover:scale-[1.01] flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/30 flex items-center justify-center text-primary border border-primary/10">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-label-sm text-primary font-bold">Thinking</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface mb-2">Deep Researcher</h3>
+<p class="text-on-surface-variant leading-relaxed opacity-80">Synthesizing 42 papers on Quantum Computing architectures from arXiv and nature.com.</p>
+</div>
+<div class="mt-auto pt-4 border-t border-on-surface/5">
+<div class="flex items-center justify-between text-label-sm mb-2">
+<span class="text-on-surface-variant">Progress</span>
+<span class="text-primary font-bold">68%</span>
+</div>
+<div class="h-1.5 w-full bg-on-surface/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+</div>
+<!-- Commerce Scout -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 liquid-glass rounded-[24px] p-8 group transition-all duration-500 hover:bg-white/50 hover:scale-[1.01] flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary border border-secondary/10">
+<span class="material-symbols-outlined text-[32px]">shopping_cart</span>
+</div>
+<div class="bg-surface-container-highest px-3 py-1 rounded-full flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>
+<span class="text-label-sm text-on-surface-variant font-bold">Idle</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface mb-2">Commerce Scout</h3>
+<p class="text-on-surface-variant leading-relaxed opacity-80">Monitoring price drops for minimalist ergonomic chairs and workstations.</p>
+</div>
+<button class="mt-auto flex items-center gap-2 text-primary font-medium group/btn">
+<span>View Watchlist</span>
+<span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+</button>
+</div>
+<!-- Shield Guardian -->
+<div class="col-span-12 lg:col-span-3 liquid-glass rounded-[24px] p-8 group transition-all duration-500 hover:bg-white/50 hover:scale-[1.01] flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/20 flex items-center justify-center text-tertiary border border-tertiary/10">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface mb-2">Shield Guardian</h3>
+<p class="text-on-surface-variant leading-relaxed opacity-80">Blocking 12 tracker attempts and encrypting 3 current sessions.</p>
+</div>
+<div class="mt-auto bg-surface-container-low p-4 rounded-xl border border-on-surface/5">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="text-label-sm font-bold">Network Secure</span>
+</div>
+</div>
+</div>
+<!-- Assistant Tool Bar (Floating Command Bar influence) -->
+<div class="col-span-12 mt-8 flex justify-center">
+<div class="liquid-glass-elevated rounded-2xl px-6 py-4 flex items-center gap-8 shadow-2xl">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm font-bold">New Agent</span>
+</button>
+<div class="w-px h-6 bg-on-surface/10"></div>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-fixed-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary-fixed-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-tertiary-fixed-dim"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">3 Agents active</span>
+</div>
+<div class="w-px h-6 bg-on-surface/10"></div>
+<button class="p-2 rounded-lg hover:bg-primary/5 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-primary/5 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (Contextual for Search Screen) -->
+<button class="fixed bottom-10 right-10 w-16 h-16 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 hover:shadow-primary/20 active:scale-95 group z-40">
+<span class="material-symbols-outlined text-[32px] group-hover:rotate-90 transition-transform">add</span>
+</button>
+</body></html>
