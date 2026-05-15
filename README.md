@@ -35,6 +35,19 @@ MATRIXON Agentic Browser is an Electron-based web browser with a built-in AI ass
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="screen1.jpg" alt="Start Page" width="48%"/>
+  <img src="screen2.jpg" alt="AgentPanel sidebar" width="48%"/>
+</p>
+<p align="center">
+  <img src="screen3.jpg" alt="AI Chat" width="48%"/>
+  <img src="screen4.png" alt="Settings" width="48%"/>
+</p>
+
+---
+
 ## Quick Start
 
 ### Prerequisites
